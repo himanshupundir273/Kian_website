@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg:           #F9F8F6;
+  --bg-raised:    #F2F1EE;
+  --border:       rgba(0,0,0,0.07);
+  --border-mid:   rgba(0,0,0,0.12);
+  --tx-1:         #111110;
+  --tx-2:         #6B6B68;
+  --tx-3:         #A0A09D;
+
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Geist', system-ui, -apple-system, sans-serif;
+  --ease:  cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --bg:           #0F0F0D;
+  --bg-raised:    #181816;
+  --border:       rgba(255,255,255,0.07);
+  --border-mid:   rgba(255,255,255,0.13);
+  --tx-1:         #EEECEA;
+  --tx-2:         #88888A;
+  --tx-3:         #52524F;
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--tx-1);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+* { cursor: none !important; }
+
+/* ── Typography ─────────────────────────────────────────── */
+.display {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--tx-1);
+  font-weight: 400;
+}
+
+.heading {
+  font-family: var(--sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--tx-1);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tx-3);
+  font-family: var(--sans);
+}
+
+.body-text {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--tx-2);
+  font-weight: 400;
+}
+
+.caption {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--tx-3);
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.section {
+  padding: 8rem 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Reveal animation ───────────────────────────────────── */
+.fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+.fade.in { opacity: 1; transform: none; }
+
+.d1 { transition-delay: 70ms;  }
+.d2 { transition-delay: 140ms; }
+.d3 { transition-delay: 210ms; }
+.d4 { transition-delay: 280ms; }
+.d5 { transition-delay: 350ms; }
+
+/* ── Tag pill ───────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 2px 9px;
+  border-radius: 100px;
+  background: var(--bg-raised);
+  color: var(--tx-2);
+  border: 1px solid var(--border);
+}
+
+/* ── Divider line ───────────────────────────────────────── */
+.rule { height: 1px; background: var(--border); width: 100%; }
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 1px; }
+::-webkit-scrollbar-thumb { background: var(--border-mid); }
+
+::selection { background: rgba(0,0,0,0.08); }
+.dark ::selection { background: rgba(255,255,255,0.08); }
+
+/* ── Typewriter caret ───────────────────────────────────── */
+@keyframes caret { 0%,100%{opacity:1} 50%{opacity:0} }
+.caret { animation: caret 1.1s step-end infinite; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .wrap        { padding: 0 1.25rem; }
+  .section     { padding: 5rem 0; }
+  .display     { font-size: 2.6rem; }
+  .two-col     { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+  .three-col   { grid-template-columns: 1fr !important; }
+  .ach-cols    { grid-template-columns: 1fr !important; }
+  .proj-cols   { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
+  .skills-grid { grid-template-columns: 1fr 1fr !important; }
+  .hide-mobile { display: none !important; }
+  .stat-row    { gap: 2rem !important; }
+}
+
+@media (max-width: 480px) {
+  .skills-grid { grid-template-columns: 1fr !important; }
+  .filter-row  { gap: 0.35rem !important; }
+}
